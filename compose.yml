@@ -1,0 +1,16 @@
+services:
+  app:
+    build:
+      context: .
+      target: dev
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./src:/src
+    environment:
+      DB_HOST: db
+  
+  db:
+    image: postgres:19
+    environment:
+      POSTGRES_PASSWORD: supersecret
